@@ -1,0 +1,24 @@
+[package]
+name = "wrota"
+version = "0.1.0"
+edition = "2024"
+description = "Shows the tmux sessions of several servers side by side and attaches to the chosen one"
+license = "MIT"
+
+[[bin]]
+name = "wr"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+gethostname = "1.1.0"
+ratatui = "0.30.2"
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "process", "time"] }
+toml = "1.2.3"
+unicode-width = "0.2.3"
+
+[profile.release]
+strip = true
+lto = true

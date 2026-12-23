@@ -1,0 +1,19 @@
+# columns: servers side by side. rows: servers one below another.
+layout = "columns"
+# A column never gets narrower than this. Columns that do not fit scroll.
+min_column_width = 28
+# Seconds that one server has to answer.
+timeout = 8
+
+# One block per server. The order here is the order on the screen.
+[[server]]
+# An alias from ~/.ssh/config, or anything else that ssh accepts.
+ssh = "alpha"
+# Optional. On the machine with this hostname, wr asks the local tmux
+# and does not use ssh. The same config then works on every machine.
+hostname = "alpha"
+
+[[server]]
+ssh = "beta"
+# Optional. Full path to tmux, for a server where ssh does not have it in PATH.
+tmux = "/opt/homebrew/bin/tmux"
