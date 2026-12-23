@@ -4,7 +4,7 @@
 `wr` attaches to it. The name is Polish for "gate".
 
 ```
-wrota
+wrota 0.1.0
 ┌ alpha ─────────────────────┐┌ beta ──────────────────────┐
 │● website                 2m││● database                1h│
 │  notes                   3h││  backup                  4d│

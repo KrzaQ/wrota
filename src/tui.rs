@@ -356,7 +356,10 @@ impl App {
         if after > 0 {
             hidden += &format!(" {after} more ▸");
         }
-        let mut left = vec![Span::from("wrota").bold()];
+        let mut left = vec![
+            Span::from("wrota").bold(),
+            Span::from(concat!(" ", env!("CARGO_PKG_VERSION"))),
+        ];
         if self.typing || !self.filter.is_empty() {
             left.push(Span::from("  /").cyan());
             left.push(Span::from(printable(&self.filter)));
@@ -581,6 +584,7 @@ mod tests {
         let first = screen(&mut app, 90, 10);
         assert!(first.contains(" s2 ") && !first.contains(" s3 "));
         assert!(first.contains("7 more ▸"));
+        assert!(first.contains(concat!("wrota ", env!("CARGO_PKG_VERSION"))));
         press(&mut app, "lllllllll");
         let last = screen(&mut app, 90, 10);
         assert!(last.contains(" s9 ") && last.contains("◂ 7 more"));
